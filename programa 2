@@ -1,0 +1,75 @@
+import java.util.Arrays;
+
+public class Programa2_Ordenacion2D {
+    
+    public static void main(String[] args) {
+        // Declarar e inicializar la matriz 3x3 de enteros
+        int[][] matriz = {
+            {9, 5, 2},
+            {7, 1, 8},
+            {4, 6, 3}
+        };
+        
+        // Mostrar la matriz original
+        System.out.println("Matriz original:");
+        mostrarMatriz(matriz);
+        System.out.println();
+        
+        // Ordenar diferentes filas y mostrar resultados
+        int[] filasAOrdenar = {0, 1, 2};
+        
+        for (int fila : filasAOrdenar) {
+            // Crear una copia de la matriz para no modificar la original
+            int[][] matrizCopia = copiarMatriz(matriz);
+            
+            // Ordenar la fila específica
+            ordenarFila(matrizCopia, fila);
+            
+            // Mostrar resultado
+            System.out.println("Matriz con la fila " + fila + " ordenada:");
+            mostrarMatriz(matrizCopia);
+            System.out.println();
+        }
+    }
+    
+    /**
+     * Método que ordena una fila específica de la matriz en orden ascendente
+     * @param matriz La matriz a modificar
+     * @param fila El índice de la fila a ordenar (0-based)
+     */
+    public static void ordenarFila(int[][] matriz, int fila) {
+        if (fila < 0 || fila >= matriz.length) {
+            System.out.println("Error: Fila " + fila + " no existe en la matriz");
+            return;
+        }
+        
+        // Usar Arrays.sort para ordenar la fila
+        Arrays.sort(matriz[fila]);
+    }
+    
+    /**
+     * Método auxiliar para mostrar la matriz en consola
+     * @param matriz La matriz a mostrar
+     */
+    public static void mostrarMatriz(int[][] matriz) {
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[i].length; j++) {
+                System.out.print(matriz[i][j] + "\t");
+            }
+            System.out.println();
+        }
+    }
+    
+    /**
+     * Método para crear una copia de la matriz
+     * @param matriz La matriz original
+     * @return Una copia nueva de la matriz
+     */
+    public static int[][] copiarMatriz(int[][] matriz) {
+        int[][] copia = new int[matriz.length][];
+        for (int i = 0; i < matriz.length; i++) {
+            copia[i] = Arrays.copyOf(matriz[i], matriz[i].length);
+        }
+        return copia;
+    }
+}
