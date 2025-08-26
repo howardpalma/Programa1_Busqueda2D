@@ -1,0 +1,67 @@
+public class Programa1_Busqueda2D {
+    
+    public static void main(String[] args) {
+        // Declarar e inicializar la matriz 3x3 de enteros
+        int[][] matriz = {
+            {5, 8, 12},
+            {3, 9, 7},
+            {15, 2, 6}
+        };
+        
+        // Mostrar la matriz en consola
+        System.out.println("Matriz 3x3:");
+        mostrarMatriz(matriz);
+        System.out.println();
+        
+        // Valores a buscar
+        int[] valoresABuscar = {9, 15, 20, 7};
+        
+        // Buscar cada valor y mostrar resultados
+        for (int valor : valoresABuscar) {
+            int[] posicion = buscarValor(matriz, valor);
+            
+            if (posicion[0] != -1) {
+                System.out.println("El valor " + valor + " se encontró en la posición [" + 
+                                 posicion[0] + ", " + posicion[1] + "]");
+            } else {
+                System.out.println("El valor " + valor + " no se encontró en la matriz");
+            }
+        }
+    }
+    
+    /**
+     * Método que busca un valor específico en la matriz
+     * @param matriz La matriz donde buscar
+     * @param valor El valor a buscar
+     * @return Array con [fila, columna] o [-1, -1] si no se encuentra
+     */
+    public static int[] buscarValor(int[][] matriz, int valor) {
+        int[] resultado = {-1, -1}; // Inicializar con "no encontrado"
+        
+        // Recorrer todas las filas y columnas
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[i].length; j++) {
+                if (matriz[i][j] == valor) {
+                    resultado[0] = i; // Fila
+                    resultado[1] = j; // Columna
+                    return resultado; // Retornar inmediatamente al encontrar
+                }
+            }
+        }
+        
+        return resultado; // Retornar [-1, -1] si no se encuentra
+    }
+    
+    /**
+     * Método auxiliar para mostrar la matriz en consola
+     * @param matriz La matriz a mostrar
+     */
+    public static void mostrarMatriz(int[][] matriz) {
+        for (int i = 0; i < matriz.length; i++) {
+            for (int j = 0; j < matriz[i].length; j++) {
+                System.out.print(matriz[i][j] + "\t");
+            }
+            System.out.println();
+        }
+    }
+}
